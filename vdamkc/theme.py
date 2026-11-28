@@ -1,6 +1,6 @@
 """Brand palette, chart styling and page CSS.
 
-Brand colours match the VDAMKC website (vdamkc.netlify.app). Chart series
+Brand colours match the VDAMKC website (vdamkc.dpdns.org). Chart series
 colours are a colour-blind-validated categorical order; status colours are
 reserved for WHO status / risk and always appear with a text label.
 """
