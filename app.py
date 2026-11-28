@@ -1,5 +1,5 @@
 """
-VDAM KC — Vector Surveillance Dashboard
+VDAMKC — Vector Surveillance Dashboard
 
 Turns trap/species count data and insecticide-resistance bioassay data into a
 site map, trend charts, WHO resistance status and a ranked site risk table,
@@ -25,7 +25,7 @@ import streamlit as st
 from vdamkc import __version__, analysis, data, reference, theme
 
 st.set_page_config(
-    page_title="VDAM KC · Vector Surveillance",
+    page_title="VDAMKC · Vector Surveillance",
     page_icon="🦟",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -67,7 +67,7 @@ def _empty_state(message: str) -> None:
 
 with st.sidebar:
     st.markdown(
-        '<div class="vk-brand-card"><div class="vk-brand">VDAM KC</div>'
+        '<div class="vk-brand-card"><div class="vk-brand">VDAMKC</div>'
         '<div class="vk-brand-sub">Vector Dynamics &amp; Malaria Knowledge for Control</div></div>',
         unsafe_allow_html=True,
     )
@@ -130,7 +130,7 @@ with st.sidebar:
 
     if ATLAS_URL or BEHAVIOUR_URL:
         st.divider()
-        st.subheader("VDAM KC tools")
+        st.subheader("VDAMKC tools")
         if ATLAS_URL:
             st.link_button("Mosquito Atlas", ATLAS_URL, width="stretch")
         if BEHAVIOUR_URL:
@@ -317,7 +317,7 @@ with tab_species:
             },
         )
         st.caption(
-            "Taxonomy and identification notes come from the VDAM KC Mosquito Atlas "
+            "Taxonomy and identification notes come from the VDAMKC Mosquito Atlas "
             f"(snapshot {reference.atlas_taxa()['synced']}). Members of a cryptic complex can't be told apart "
             "by morphology, so species-level counts are only as reliable as the molecular (PCR) "
             "identification behind them."
@@ -502,13 +502,13 @@ alerts from noise. Sites with a single collection, or whose method changed, have
 These rules are a prioritisation aid for field teams — not an epidemiological risk model. They do not
 account for case data, rainfall, or biting behaviour.
 
-**Species** names are matched against the taxon list of the VDAM KC **Mosquito Atlas** (83 Afrotropical
+**Species** names are matched against the taxon list of the VDAMKC **Mosquito Atlas** (83 Afrotropical
 *Anopheles*, *Culex* and *Aedes* taxa, keyed from Coetzee 2020, Simsaa et al. 2021 and Mohamed et al. 2017).
 Unrecognised names are flagged in Data quality. Complex and group notes are the Atlas's own.
 """)
 
 st.markdown(
-    f'<div class="vk-footer"><span>VDAM KC — Vector Dynamics &amp; Malaria Knowledge for Control</span>'
+    f'<div class="vk-footer"><span>VDAMKC — Vector Dynamics &amp; Malaria Knowledge for Control</span>'
     f'<span>Dashboard v{__version__} · Decision-support tool; verify findings before acting.</span></div>',
     unsafe_allow_html=True,
 )

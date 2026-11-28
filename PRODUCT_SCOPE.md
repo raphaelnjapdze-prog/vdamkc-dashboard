@@ -1,4 +1,4 @@
-# VDAM KC Dashboard — Product Scope
+# VDAMKC Dashboard — Product Scope
 
 ## Why start here
 
