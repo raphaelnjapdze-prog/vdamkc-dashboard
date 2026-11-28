@@ -212,7 +212,7 @@ def risk_table(summary: pd.DataFrame, flags: dict[str, str]) -> pd.DataFrame:
     if table.empty:
         return table.assign(risk=pd.Series(dtype=str), reason=pd.Series(dtype=str))
     table[["risk", "reason"]] = table.apply(lambda r: pd.Series(assess(r)), axis=1)
-    table["resistance"] = table["site_name"].map(flags).fillna("")
+    table["resistance"] = table["site_name"].map(lambda site: flags.get(site, ""))
     table["_rank"] = table["risk"].map({r: i for i, r in enumerate(RISK_ORDER)})
     return (
         table.sort_values(["_rank", "latest_count"], ascending=[True, False], na_position="last")
