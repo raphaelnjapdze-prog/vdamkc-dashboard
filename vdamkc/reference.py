@@ -1,4 +1,4 @@
-"""Links to the sister VDAM KC tools: the Mosquito Atlas and Anopheles Behaviour.
+"""Links to the sister VDAMKC tools: the Mosquito Atlas and Anopheles Behaviour.
 
 Taxon names, complexes and identification notes come from the Atlas (via the
 snapshot written by ``scripts/sync_atlas_taxa.py``) so the dashboard and the
