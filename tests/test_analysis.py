@@ -91,6 +91,15 @@ class TestRisk:
     def test_single_collection_is_not_low(self):
         assert a.risk_table(self._summary("Single collection"), {}).loc[0, "risk"] == a.INSUFFICIENT
 
+    def test_no_bioassays_leaves_resistance_blank(self):
+        # With no bioassay flags the map yields an all-NaN float column. Filling that with ""
+        # is deprecated from pandas 3.1 and will raise in pandas 4, so it must not warn.
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            table = a.risk_table(self._summary("Stable", 0), {})
+        assert table.loc[0, "resistance"] == ""
+
     def test_bioassay_only_sites_are_listed(self):
         table = a.risk_table(self._summary("Stable", 0), {"B": a.CONFIRMED})
         assert set(table["site_name"]) == {"A", "B"}
